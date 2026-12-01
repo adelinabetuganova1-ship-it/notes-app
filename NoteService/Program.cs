@@ -1,14 +1,18 @@
+using Microsoft.OpenApi.Models;
+using Swashbuckle.AspNetCore.SwaggerGen;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration["CONNECTION_STRING"]
     ?? "Host=localhost;Port=5432;Database=app;Username=postgres;Password=1234";
 
 var db = NpgsqlDataSource.Create(connectionString);
 
 var app = builder.Build();
-
+app.UseSwagger();
+app.UseSwaggerUI();
 await using (var cmd = db.CreateCommand(
     "CREATE TABLE IF NOT EXISTS notes (" +
     "id SERIAL PRIMARY KEY, " +
