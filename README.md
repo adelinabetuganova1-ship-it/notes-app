@@ -30,18 +30,18 @@ C4Context
 ### 2. Диаграмма контейнеров (Containers)
 ```mermaid
 flowchart TD
-    %% Заголовок: Диаграмма контейнеров Notes System
-    user["<b>Пользователь</b><br/>[Person]<br/>Взаимодействует с сервисами через HTTP-запросы"]
+    user["<b>Пользователь</b><br/>(Person)<br/>Взаимодействует с сервисами через HTTP-запросы"]
 
     subgraph c1 ["Notes System (Docker Compose)"]
-        note_service["<b>NoteService</b><br/>[Container: ASP.NET Core (.NET 8), порт 8081]<br/>Выполняет CRUD-операции с заметками"]
-        stats_service["<b>StatsService</b><br/>[Container: ASP.NET Core (.NET 8), порт 8082]<br/>Считает статистику, не имеет своей БД"]
-        postgres[("<b>База данных</b><br/>[Container: PostgreSQL 16]<br/>Хранит данные заметок")]
+        note_service["<b>NoteService</b><br/>(Container: ASP.NET Core, порт 8081)<br/>Выполняет CRUD-операции с заметками"]
+        stats_service["<b>StatsService</b><br/>(Container: ASP.NET Core, порт 8082)<br/>Считает статистику, не имеет своей БД"]
+        postgres[("<b>База данных</b><br/>(Container: PostgreSQL 16)<br/>Хранит данные заметок")]
     end
 
-    user -->|"CRUD-запросы к заметкам<br/>[HTTP / REST (8081)]"| note_service
-    user -->|"Запрос количества заметок<br/>[HTTP / REST (8082)]"| stats_service
-    stats_service -->|"Получает список заметок<br/>[HTTP / REST]"| note_service
-    note_service -->|"Читает и записывает заметки<br/>[TCP / SQL]"| postgres
+    user -->|"CRUD-запросы к заметкам<br/>HTTP / REST (8081)"| note_service
+    user -->|"Запрос количества заметок<br/>HTTP / REST (8082)"| stats_service
+    stats_service -->|"Получает список заметок<br/>HTTP / REST"| note_service
+    note_service -->|"Читает и записывает заметки<br/>TCP / SQL"| postgres
 ```
+
 
