@@ -18,30 +18,28 @@ docker compose up -d --build
 
 ### 1. Контекстная диаграмма (System Context)
 ```mermaid
-C4Context
-    title Контекстная диаграмма Notes System
+flowchart TD
+    user["Пользователь (Person)<br>Создает, просматривает заметки и запрашивает статистику через API"]
+    notes_system["Notes System (System)<br>Микросервисная система управления заметками и сбора статистики (Docker Compose)"]
 
-    Person(user, "Пользователь", "Создает, просматривает заметки и запрашивает статистику через API")
-    System(notes_system, "Notes System", "Микросервисная система управления заметками и сбора статистики (Docker Compose)")
-
-    Rel(user, notes_system, "Управляет заметками и смотрит статистику", "HTTP / REST")
+    user -->|"Управляет заметками и смотрит статистику (HTTP / REST)"| notes_system
 ```
 
 ### 2. Диаграмма контейнеров (Containers)
 ```mermaid
 flowchart TD
-    user["<b>Пользователь</b><br/>(Person)<br/>Взаимодействует с сервисами через HTTP-запросы"]
+    user["Пользователь (Person)<br>Взаимодействует с сервисами через HTTP-запросы"]
 
     subgraph c1 ["Notes System (Docker Compose)"]
-        note_service["<b>NoteService</b><br/>(Container: ASP.NET Core, порт 8081)<br/>Выполняет CRUD-операции с заметками"]
-        stats_service["<b>StatsService</b><br/>(Container: ASP.NET Core, порт 8082)<br/>Считает статистику, не имеет своей БД"]
-        postgres[("<b>База данных</b><br/>(Container: PostgreSQL 16)<br/>Хранит данные заметок")]
+        note_service["NoteService (Container: ASP.NET Core, порт 8081)<br>Выполняет CRUD-операции с заметками"]
+        stats_service["StatsService (Container: ASP.NET Core, порт 8082)<br>Считает статистику, не имеет своей БД"]
+        postgres[("База данных (Container: PostgreSQL 16)<br>Хранит данные заметок")]
     end
 
-    user -->|"CRUD-запросы к заметкам<br/>HTTP / REST (8081)"| note_service
-    user -->|"Запрос количества заметок<br/>HTTP / REST (8082)"| stats_service
-    stats_service -->|"Получает список заметок<br/>HTTP / REST"| note_service
-    note_service -->|"Читает и записывает заметки<br/>TCP / SQL"| postgres
+    user -->|"CRUD-запросы к заметкам / HTTP REST (8081)"| note_service
+    user -->|"Запрос количества заметок / HTTP REST (8082)"| stats_service
+    stats_service -->|"Получает список заметок / HTTP REST"| note_service
+    note_service -->|"Читает и записывает заметки / TCP SQL"| postgres
 ```
 
 
